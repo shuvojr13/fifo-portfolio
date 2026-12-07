@@ -27,11 +27,13 @@ export function ConnoisseurStackInteractor({
   const mainGroupRef = useRef<SVGGElement>(null);
   const masterTl = useRef<gsap.core.Timeline | null>(null);
   const itemsRef = useRef(items);
-  itemsRef.current = items;
 
-  const createLoop = (index: number) => {
-    const currentItems = itemsRef.current;
-    const item = currentItems[index];
+  useLayoutEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
+  const createLoop = (index: number, list: MenuItem[] = itemsRef.current) => {
+    const item = list[index];
     if (!item) return;
 
     const selector = `#${item.clipId} .path`;
@@ -73,19 +75,18 @@ export function ConnoisseurStackInteractor({
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      createLoop(0);
+      createLoop(0, items);
     }, containerRef);
     return () => {
       ctx.revert();
       if (masterTl.current) masterTl.current.kill();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount once; hover drives subsequent loops
-  }, []);
+  }, [items]);
 
   const handleItemHover = (index: number) => {
     if (index === activeIndex) return;
     setActiveIndex(index);
-    createLoop(index);
+    createLoop(index, items);
   };
 
   const nameParts = (name: string) => {
@@ -160,53 +161,19 @@ export function ConnoisseurStackInteractor({
           aria-hidden
         >
           <defs>
-            {/* Digital Craft — arched panels + orb (not layered burger strips) */}
+            {/* Digital Craft — same 3×3 pixel grid as Studio Art (pattern 03) */}
             <clipPath id="clip-original">
-              <path
-                className="path"
-                d="M40 220 C40 90, 460 90, 460 220 L460 250 C460 280, 40 280, 40 250 Z"
-              />
-              <circle className="path" cx="250" cy="250" r="72" />
-              <rect
-                className="path"
-                x="40"
-                y="300"
-                width="180"
-                height="160"
-                rx="28"
-              />
-              <rect
-                className="path"
-                x="240"
-                y="300"
-                width="220"
-                height="100"
-                rx="24"
-              />
-              <rect
-                className="path"
-                x="240"
-                y="420"
-                width="220"
-                height="40"
-                rx="20"
-              />
-              <rect
-                className="path"
-                x="70"
-                y="40"
-                width="120"
-                height="40"
-                rx="20"
-              />
-              <rect
-                className="path"
-                x="210"
-                y="40"
-                width="220"
-                height="40"
-                rx="20"
-              />
+              {Array.from({ length: 9 }).map((_, i) => (
+                <rect
+                  key={`original-${i}`}
+                  className="path"
+                  x={(i % 3) * 160 + 20}
+                  y={Math.floor(i / 3) * 160 + 20}
+                  width="140"
+                  height="140"
+                  rx="4"
+                />
+              ))}
             </clipPath>
 
             <clipPath id="clip-hexagons">

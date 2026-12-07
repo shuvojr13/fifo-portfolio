@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 32 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -19,6 +19,37 @@ const fadeIn: Variants = {
   visible: { opacity: 1 },
 };
 
+const scaleIn: Variants = {
+  hidden: { opacity: 0, scale: 0.92 },
+  visible: { opacity: 1, scale: 1 },
+};
+
+const slideLeft: Variants = {
+  hidden: { opacity: 0, x: -36 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const slideRight: Variants = {
+  hidden: { opacity: 0, x: 36 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const blurIn: Variants = {
+  hidden: { opacity: 0, filter: "blur(8px)", y: 16 },
+  visible: { opacity: 1, filter: "blur(0px)", y: 0 },
+};
+
+const variantMap = {
+  fadeUp,
+  fadeIn,
+  scaleIn,
+  slideLeft,
+  slideRight,
+  blurIn,
+} as const;
+
+type MotionVariant = keyof typeof variantMap;
+
 type MotionBaseProps = {
   children: ReactNode;
   className?: string;
@@ -26,7 +57,7 @@ type MotionBaseProps = {
   duration?: number;
   amount?: number;
   once?: boolean;
-  variant?: "fadeUp" | "fadeIn";
+  variant?: MotionVariant;
 };
 
 type MotionDivProps = MotionBaseProps &
@@ -43,7 +74,7 @@ export function MotionDiv({
   children,
   className,
   delay = 0,
-  duration = 0.55,
+  duration = 0.6,
   amount = 0.2,
   once = true,
   variant = "fadeUp",
@@ -52,7 +83,7 @@ export function MotionDiv({
   return (
     <motion.div
       className={className}
-      variants={variant === "fadeIn" ? fadeIn : fadeUp}
+      variants={variantMap[variant]}
       initial="hidden"
       whileInView="visible"
       viewport={{ once, amount }}
@@ -69,15 +100,15 @@ export function MotionSection({
   className,
   delay = 0,
   duration = 0.55,
-  amount = 0.15,
+  amount = 0.12,
   once = true,
-  variant = "fadeUp",
+  variant = "fadeIn",
   ...props
 }: MotionSectionProps) {
   return (
     <motion.section
       className={className}
-      variants={variant === "fadeIn" ? fadeIn : fadeUp}
+      variants={variantMap[variant]}
       initial="hidden"
       whileInView="visible"
       viewport={{ once, amount }}
@@ -94,8 +125,8 @@ export function MotionStagger({
   children,
   className,
   delay = 0,
-  stagger = 0.08,
-  amount = 0.15,
+  stagger = 0.1,
+  amount = 0.12,
   once = true,
   ...props
 }: MotionDivProps & { stagger?: number }) {
@@ -124,14 +155,49 @@ export function MotionStagger({
 export function MotionItem({
   children,
   className,
+  hover = true,
   ...props
-}: Omit<MotionDivProps, "delay" | "duration" | "amount" | "once" | "variant">) {
+}: Omit<MotionDivProps, "delay" | "duration" | "amount" | "once" | "variant"> & {
+  hover?: boolean;
+}) {
   return (
     <motion.div
       className={className}
       variants={fadeUp}
-      transition={{ duration: 0.5, ease }}
+      transition={{ duration: 0.55, ease }}
+      whileHover={
+        hover
+          ? { y: -6, transition: { duration: 0.28, ease } }
+          : undefined
+      }
       {...props}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Soft continuous float for decorative icons / showcases */
+export function MotionFloat({
+  children,
+  className,
+  amplitude = 10,
+  duration = 4,
+}: {
+  children: ReactNode;
+  className?: string;
+  amplitude?: number;
+  duration?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      animate={{ y: [0, -amplitude, 0] }}
+      transition={{
+        duration,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
     >
       {children}
     </motion.div>

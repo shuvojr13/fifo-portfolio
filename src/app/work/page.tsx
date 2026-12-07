@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import { Quote } from "lucide-react";
 import { WorkGallery } from "@/components/work-gallery";
@@ -8,61 +9,37 @@ import {
   MotionSection,
   MotionStagger,
 } from "@/components/motion";
-import { portfolioProjects, testimonial } from "@/content/portfolio";
-
-export const metadata: Metadata = {
-  title: "Work — FIFO SOLUTIONS",
-  description:
-    "A disciplined catalog of digital products, visual systems, and tactile illustrations.",
-};
-
-const principles = [
-  {
-    id: "01",
-    title: "Reductionist Clarity",
-    body: "Stripping decorative excess until only the purest message and tactile essence endure.",
-  },
-  {
-    id: "02",
-    title: "Enduring Craft",
-    body: "Designs engineered to feel as timeless in ten years as they appear upon launch.",
-  },
-  {
-    id: "03",
-    title: "Harmonious Rhythm",
-    body: "A measured cadence of clear milestones without chaotic agency urgency.",
-  },
-] as const;
+import { useMessages } from "@/content/i18n";
 
 export default function WorkPage() {
+  const t = useMessages();
+  const w = t.workPage;
+
   return (
     <div className="flex w-full flex-col">
-      {/* Intro */}
       <MotionSection className="mx-auto w-full max-w-7xl px-margin-desktop pt-12 pb-16 md:pt-20 md:pb-24">
         <MotionDiv className="flex flex-col justify-between gap-space-lg md:flex-row md:items-end">
           <div className="max-w-2xl">
             <div className="text-secondary mb-space-sm flex items-center gap-space-xs">
               <span className="bg-primary-container h-1.5 w-1.5 rounded-full" />
               <span className="text-caption text-on-surface-variant font-medium tracking-widest uppercase">
-                Selected Works • 2022–2025
+                {w.eyebrow}
               </span>
             </div>
             <h1 className="text-display-lg text-on-surface tracking-tight font-semibold">
-              Quiet form, purposeful craft.
+              {w.title}
             </h1>
             <p className="text-body-lg text-on-surface-variant mt-space-md max-w-xl leading-relaxed">
-              A disciplined catalog of digital products, visual systems, and
-              tactile illustrations crafted for contemplative brands and
-              creators.
+              {w.body}
             </p>
           </div>
           <div className="flex items-center gap-space-sm">
             <span className="text-caption text-on-surface-variant tracking-wider uppercase">
-              Archive Vol. 04
+              {w.archiveEyebrow}
             </span>
             <span className="text-outline-variant text-caption">/</span>
             <span className="text-caption text-secondary font-medium">
-              {portfolioProjects.length} Curated Artifacts
+              {t.portfolio.projects.length} {w.archiveTitle}
             </span>
           </div>
         </MotionDiv>
@@ -70,27 +47,21 @@ export default function WorkPage() {
 
       <WorkGallery />
 
-      {/* Working Principles */}
       <MotionSection className="bg-surface-container-low my-8 w-full py-24">
         <div className="mx-auto max-w-4xl px-margin-desktop text-center">
           <MotionDiv>
             <span className="text-caption text-secondary font-medium tracking-widest uppercase">
-              Working Principles
+              {w.principlesEyebrow}
             </span>
             <h3 className="text-headline-lg text-on-surface mt-space-sm tracking-tight font-semibold">
-              Less noise, deeper resonance.
+              {w.principlesTitle}
             </h3>
-            <p className="text-body-lg text-on-surface-variant mt-space-md mx-auto max-w-2xl leading-relaxed">
-              We intentionally take on only two commissions per quarter. This
-              disciplined pacing guarantees unhurried experimentation, obsessive
-              typographic rigor, and direct collaboration with studio principals.
-            </p>
           </MotionDiv>
           <MotionStagger className="mt-16 grid grid-cols-1 gap-8 text-left md:grid-cols-3">
-            {principles.map((item) => (
+            {w.principles.map((item) => (
               <MotionItem
                 key={item.id}
-                className="bg-surface rounded-lg p-6 shadow-sm"
+                className="bg-surface rounded-lg border border-outline-variant/15 p-6 shadow-sm"
               >
                 <span className="text-headline-md text-primary-container font-semibold">
                   {item.id}
@@ -107,55 +78,51 @@ export default function WorkPage() {
         </div>
       </MotionSection>
 
-      {/* Testimonial */}
       <MotionSection className="mx-auto w-full max-w-4xl px-margin-desktop py-24 text-center md:py-32">
         <MotionDiv>
           <div className="bg-secondary-container text-on-secondary-fixed mb-space-lg inline-flex h-10 w-10 items-center justify-center rounded-full">
             <Quote className="size-5" strokeWidth={1.5} />
           </div>
           <blockquote className="text-headline-lg text-on-surface mx-auto max-w-3xl leading-snug font-normal tracking-tight italic">
-            “{testimonial.quote}”
+            “{t.portfolio.testimonial.quote}”
           </blockquote>
           <div className="mt-8 flex flex-col items-center justify-center">
             <div className="bg-primary-container/20 mb-4 h-1 w-12 rounded-full" />
             <cite className="text-label-md text-on-surface not-italic font-semibold">
-              {testimonial.name}
+              {t.portfolio.testimonial.name}
             </cite>
             <span className="text-caption text-on-surface-variant mt-0.5">
-              {testimonial.role}
+              {t.portfolio.testimonial.role}
             </span>
           </div>
         </MotionDiv>
       </MotionSection>
 
-      {/* CTA */}
       <MotionSection className="mx-auto w-full max-w-7xl px-margin-desktop pb-24">
-        <MotionDiv className="bg-surface-container flex w-full flex-col items-start justify-between gap-space-lg rounded-2xl p-8 shadow-sm md:flex-row md:items-center md:p-16">
+        <MotionDiv className="bg-primary-container text-on-primary flex w-full flex-col items-start justify-between gap-space-lg rounded-2xl p-8 md:flex-row md:items-center md:p-16">
           <div className="max-w-xl">
-            <span className="text-caption text-secondary font-medium tracking-widest uppercase">
-              Autumn / Winter Allocations
+            <span className="text-caption font-medium tracking-widest uppercase opacity-80">
+              {t.company.availability}
             </span>
-            <h3 className="text-headline-lg text-on-surface mt-2 tracking-tight font-semibold">
-              Have a thoughtful project in mind?
+            <h3 className="text-headline-lg mt-2 tracking-tight font-semibold">
+              {w.ctaTitle}
             </h3>
-            <p className="text-body-md text-on-surface-variant mt-space-sm leading-relaxed">
-              We welcome dialogue regarding new identities, publication
-              releases, web environments, and visual essays. Let us begin with a
-              quiet conversation.
+            <p className="mt-space-sm text-base leading-relaxed opacity-90">
+              {w.ctaBody}
             </p>
           </div>
           <div className="flex w-full flex-col items-center gap-space-md sm:flex-row md:w-auto">
             <Link
               href="/contact"
-              className="bg-primary-container text-on-primary text-label-md hover:bg-primary inline-flex h-11 w-full items-center justify-center rounded-full px-8 shadow-sm transition-all duration-200 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-white px-8 text-sm font-medium text-[#1e3a8a] transition-opacity hover:opacity-95 sm:w-auto"
             >
-              Initiate Dialogue
+              {w.ctaPrimary}
             </Link>
             <Link
               href="/about"
-              className="bg-surface-container-lowest text-on-surface text-label-md hover:bg-surface inline-flex h-11 w-full items-center justify-center rounded-full px-6 shadow-sm transition-all duration-200 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center rounded-full border border-white/30 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10 sm:w-auto"
             >
-              Studio Overview
+              {t.nav.about}
             </Link>
           </div>
         </MotionDiv>

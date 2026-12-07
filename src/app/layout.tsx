@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import {
+  PreferencesProvider,
+  preferencesBootScript,
+} from "@/lib/preferences";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const notoBengali = Noto_Sans_Bengali({
+  variable: "--font-noto-bengali",
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -16,23 +27,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FIFO SOLUTIONS — Design & Craft",
+  title: "FIFO SOLUTIONS — সফটওয়্যার ও ডিজাইন স্টুডিও",
   description:
-    "Independent design & craft studio. Thoughtful digital products, graphic identities, and bespoke illustrations.",
+    "প্রোডাক্ট ইঞ্জিনিয়ারিং, UX/UI, ব্র্যান্ড সিস্টেম ও ইলাস্ট্রেশন। FIFO SOLUTIONS এমন সফটওয়্যার ও ডিজাইন তৈরি করে যা বিশ্বাস অর্জন করে।",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      lang="bn"
+      className={`${inter.variable} ${notoBengali.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="bg-surface text-body-md text-on-surface flex min-h-full flex-col">
-        <SiteHeader />
-        <main className="bg-surface min-h-[calc(100vh-160px)] w-full flex-1 pt-20">
-          {children}
-        </main>
-        <SiteFooter />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preferencesBootScript }} />
+      </head>
+      <body
+        className="bg-surface text-body-md text-on-surface flex min-h-full flex-col"
+        suppressHydrationWarning
+      >
+        <PreferencesProvider>
+          <SiteHeader />
+          <main className="bg-surface min-h-[calc(100vh-160px)] w-full flex-1 pt-20">
+            {children}
+          </main>
+          <SiteFooter />
+        </PreferencesProvider>
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import {
   Clock,
@@ -15,125 +16,82 @@ import {
   MotionSection,
   MotionStagger,
 } from "@/components/motion";
-
-export const metadata: Metadata = {
-  title: "Contact — FIFO SOLUTIONS",
-  description:
-    "Start a project conversation with FIFO SOLUTIONS. Share your goals, timeline, and context—we reply within two business days.",
-};
-
-const channels = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "hello@fifosolutions.com",
-    href: "mailto:hello@fifosolutions.com",
-    note: "Best for project briefs and documents",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+41 44 000 00 00",
-    href: "tel:+41440000000",
-    note: "Weekdays, by appointment",
-  },
-  {
-    icon: MapPin,
-    label: "Studios",
-    value: "Zurich & Kyoto",
-    href: undefined,
-    note: "Remote-first, global collaboration",
-  },
-] as const;
-
-const process = [
-  {
-    step: "01",
-    title: "You inquire",
-    body: "Send goals, context, timeline, and any links. The form takes about 3 minutes.",
-  },
-  {
-    step: "02",
-    title: "We reply",
-    body: "Within 48 hours we confirm fit, ask clarifying questions, or suggest a short call.",
-  },
-  {
-    step: "03",
-    title: "Scoped proposal",
-    body: "If aligned, you receive a clear scope, phases, investment range, and start window.",
-  },
-] as const;
-
-const tips = [
-  "What problem are you solving, and for whom?",
-  "Do you have a hard launch date or budget ceiling?",
-  "Is this a new build, redesign, or brand from scratch?",
-  "Who will be the decision-maker on your side?",
-] as const;
+import { useMessages } from "@/content/i18n";
+import { usePreferences } from "@/lib/preferences";
 
 export default function ContactPage() {
+  const t = useMessages();
+  const { locale } = usePreferences();
+  const c = t.contactPage;
+  const isBn = locale === "bn";
+
+  const channels = [
+    {
+      icon: Mail,
+      label: isBn ? "ইমেইল" : "Email",
+      value: t.company.email,
+      href: `mailto:${t.company.email}`,
+      note: c.channelEmailNote,
+    },
+    {
+      icon: Phone,
+      label: isBn ? "ফোন" : "Phone",
+      value: t.company.phone,
+      href: "tel:+41440000000",
+      note: c.channelPhoneNote,
+    },
+    {
+      icon: MapPin,
+      label: isBn ? "স্টুডিও" : "Studios",
+      value: t.company.locations.join(" & "),
+      href: undefined as string | undefined,
+      note: c.channelStudiosNote,
+    },
+  ];
+
   return (
     <div className="flex w-full flex-col">
-      {/* Hero */}
       <MotionSection className="mx-auto w-full max-w-7xl px-margin-desktop pt-12 pb-12 md:pt-20 md:pb-16">
         <MotionDiv className="max-w-3xl">
           <div className="mb-6 inline-flex items-center gap-space-xs">
             <span className="bg-primary-container h-1.5 w-1.5 rounded-full" />
             <span className="text-label-sm text-secondary font-medium tracking-widest uppercase">
-              Contact
+              {c.eyebrow}
             </span>
           </div>
-          <h1 className="text-display-lg text-on-surface tracking-tight">
-            Let&apos;s talk about your next project.
-          </h1>
+          <h1 className="text-display-lg text-on-surface tracking-tight">{c.title}</h1>
           <p className="text-body-lg text-on-surface-variant mt-6 max-w-2xl leading-relaxed font-light">
-            Whether you need a product build, identity system, or illustration
-            suite—share a bit of context and we will get back with a clear,
-            useful response.
+            {c.body}
           </p>
         </MotionDiv>
 
-        <MotionDiv
-          delay={0.15}
-          className="mt-10 flex flex-wrap items-center gap-6"
-        >
+        <MotionDiv delay={0.15} className="mt-10 flex flex-wrap items-center gap-6">
           <div className="text-caption text-on-surface-variant flex items-center gap-2">
             <Clock className="text-primary-container size-4" strokeWidth={1.75} />
-            Typical reply within 48 hours
+            {c.replyNote}
           </div>
           <div className="text-caption text-on-surface-variant flex items-center gap-2">
-            <ShieldCheck
-              className="text-primary-container size-4"
-              strokeWidth={1.75}
-            />
-            Private &amp; confidential by default
+            <ShieldCheck className="text-primary-container size-4" strokeWidth={1.75} />
+            {c.privateNote}
           </div>
           <div className="text-caption text-on-surface-variant flex items-center gap-2">
-            <MessageSquareText
-              className="text-primary-container size-4"
-              strokeWidth={1.75}
-            />
-            No spam, no hard sell
+            <MessageSquareText className="text-primary-container size-4" strokeWidth={1.75} />
+            {c.discoveryNote}
           </div>
         </MotionDiv>
       </MotionSection>
 
-      {/* Form + sidebar */}
       <MotionSection className="mx-auto w-full max-w-7xl px-margin-desktop pb-24">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <MotionDiv className="lg:col-span-7">
             <ContactForm />
           </MotionDiv>
 
-          <MotionStagger
-            delay={0.1}
-            className="flex flex-col gap-6 lg:col-span-5"
-          >
+          <MotionStagger delay={0.1} className="flex flex-col gap-6 lg:col-span-5">
             <MotionItem className="bg-surface-container-low rounded-2xl p-7">
-              <h2 className="text-headline-md text-on-surface">Direct channels</h2>
+              <h2 className="text-headline-md text-on-surface">{c.channelsTitle}</h2>
               <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
-                Prefer email or a call? Use these—form submissions still help us
-                prepare the best first reply.
+                {c.channelsBody}
               </p>
               <ul className="mt-6 space-y-5">
                 {channels.map((channel) => {
@@ -171,15 +129,13 @@ export default function ContactPage() {
               </ul>
             </MotionItem>
 
-            <MotionItem className="bg-surface-container-lowest rounded-2xl p-7 shadow-sm">
-              <h2 className="text-headline-md text-on-surface">
-                What helps us help you
-              </h2>
+            <MotionItem className="bg-surface-container-lowest rounded-2xl border border-outline-variant/15 p-7 shadow-sm">
+              <h2 className="text-headline-md text-on-surface">{c.tipsTitle}</h2>
               <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
-                Strong first replies come from clear context. Consider including:
+                {c.tipsBody}
               </p>
               <ul className="mt-5 space-y-3">
-                {tips.map((tip) => (
+                {c.tips.map((tip) => (
                   <li
                     key={tip}
                     className="text-body-md text-on-surface-variant flex items-start gap-3 leading-relaxed"
@@ -193,49 +149,43 @@ export default function ContactPage() {
 
             <MotionItem className="bg-primary-container text-on-primary rounded-2xl p-7">
               <p className="text-caption tracking-widest uppercase opacity-80">
-                Availability
+                {c.availabilityLabel}
               </p>
-              <p className="text-headline-md mt-2">
-                Currently welcoming select Autumn / Winter 2025 commissions.
-              </p>
+              <p className="text-headline-md mt-2">{t.company.availability}</p>
               <p className="text-body-md mt-3 opacity-90 leading-relaxed">
-                We keep only a few active projects at a time. If timing is not a
-                match, we will say so clearly and suggest alternatives.
+                {c.availabilityBody}
               </p>
               <Link
                 href="/about"
                 className="text-label-md mt-5 inline-flex underline underline-offset-4 opacity-90 transition hover:opacity-100"
               >
-                Learn how we work →
+                {c.learnHow}
               </Link>
             </MotionItem>
           </MotionStagger>
         </div>
       </MotionSection>
 
-      {/* Process */}
       <MotionSection className="bg-surface-container-low w-full py-24">
         <div className="mx-auto max-w-7xl px-margin-desktop">
           <MotionDiv className="mb-12 max-w-2xl">
             <span className="text-label-sm text-secondary font-medium tracking-widest uppercase">
-              After you write
+              {c.afterEyebrow}
             </span>
             <h2 className="text-headline-lg text-on-surface mt-3 tracking-tight">
-              A simple, respectful process.
+              {c.afterTitle}
             </h2>
           </MotionDiv>
           <MotionStagger className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {process.map((item) => (
+            {c.process.map((item) => (
               <MotionItem
                 key={item.step}
-                className="bg-surface-container-lowest rounded-xl p-7 shadow-sm"
+                className="bg-surface-container-lowest rounded-xl border border-outline-variant/15 p-7 shadow-sm"
               >
                 <span className="text-display-lg text-primary-container/20 font-bold">
                   {item.step}
                 </span>
-                <h3 className="text-headline-md text-on-surface mt-2">
-                  {item.title}
-                </h3>
+                <h3 className="text-headline-md text-on-surface mt-2">{item.title}</h3>
                 <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
                   {item.body}
                 </p>
@@ -245,38 +195,37 @@ export default function ContactPage() {
         </div>
       </MotionSection>
 
-      {/* Quick links */}
       <MotionSection className="mx-auto w-full max-w-7xl px-margin-desktop py-20 pb-24">
         <MotionStagger className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <MotionItem>
             <Link
               href="/service"
-              className="bg-surface-container-lowest group block rounded-2xl p-8 shadow-sm transition-shadow hover:shadow-md"
+              className="bg-surface-container-lowest group block rounded-2xl border border-outline-variant/15 p-8 shadow-sm transition-shadow hover:shadow-md"
             >
               <p className="text-caption text-secondary tracking-widest uppercase">
-                Explore
+                {c.exploreLabel}
               </p>
               <h3 className="text-headline-md text-on-surface group-hover:text-primary-container mt-2 transition-colors">
-                Services &amp; capabilities
+                {c.exploreTitle}
               </h3>
               <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
-                See how we approach product, identity, and illustration work.
+                {c.exploreBody}
               </p>
             </Link>
           </MotionItem>
           <MotionItem>
             <Link
               href="/work"
-              className="bg-surface-container-lowest group block rounded-2xl p-8 shadow-sm transition-shadow hover:shadow-md"
+              className="bg-surface-container-lowest group block rounded-2xl border border-outline-variant/15 p-8 shadow-sm transition-shadow hover:shadow-md"
             >
               <p className="text-caption text-secondary tracking-widest uppercase">
-                Portfolio
+                {c.portfolioLabel}
               </p>
               <h3 className="text-headline-md text-on-surface group-hover:text-primary-container mt-2 transition-colors">
-                Selected work archive
+                {c.portfolioTitle}
               </h3>
               <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
-                Browse recent digital products, brand systems, and illustrations.
+                {c.portfolioBody}
               </p>
             </Link>
           </MotionItem>
