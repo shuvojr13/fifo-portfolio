@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { BackToTop } from "@/components/back-to-top";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -48,10 +49,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <PreferencesProvider>
           <SiteHeader />
-          <main className="bg-surface min-h-[calc(100vh-160px)] w-full flex-1 pt-20">
+          <main
+            id="main"
+            className="bg-surface min-h-[calc(100vh-160px)] w-full flex-1 pt-20"
+          >
             {children}
           </main>
           <SiteFooter />
+          <BackToTop />
         </PreferencesProvider>
       </body>
     </html>

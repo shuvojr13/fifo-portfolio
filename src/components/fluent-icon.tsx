@@ -55,24 +55,24 @@ export function IconShowcase({
 }) {
   const tints: Record<ShowcaseTint, string> = {
     indigo:
-      "from-indigo-300/50 via-blue-100/70 to-violet-100/60 dark:from-indigo-500/25 dark:via-blue-900/30 dark:to-violet-900/20",
-    sky: "from-sky-300/50 via-cyan-100/70 to-blue-100/60 dark:from-sky-500/25 dark:via-cyan-900/25 dark:to-blue-900/20",
+      "from-emerald-200/70 via-teal-50 to-white dark:from-emerald-500/20 dark:via-teal-900/20 dark:to-transparent",
+    sky: "from-teal-200/70 via-cyan-50 to-white dark:from-teal-500/20 dark:via-cyan-900/20 dark:to-transparent",
     amber:
-      "from-amber-300/55 via-orange-100/70 to-yellow-100/60 dark:from-amber-500/25 dark:via-orange-900/25 dark:to-yellow-900/15",
-    rose: "from-rose-300/50 via-pink-100/70 to-fuchsia-100/55 dark:from-rose-500/25 dark:via-pink-900/25 dark:to-fuchsia-900/15",
+      "from-amber-200/80 via-orange-50 to-white dark:from-amber-500/20 dark:via-orange-900/20 dark:to-transparent",
+    rose: "from-red-200/70 via-rose-50 to-white dark:from-red-500/20 dark:via-rose-900/20 dark:to-transparent",
     emerald:
-      "from-emerald-300/50 via-teal-100/70 to-lime-100/55 dark:from-emerald-500/25 dark:via-teal-900/25 dark:to-lime-900/15",
+      "from-green-200/70 via-lime-50 to-white dark:from-green-500/20 dark:via-lime-900/15 dark:to-transparent",
     violet:
-      "from-violet-300/55 via-purple-100/70 to-indigo-100/55 dark:from-violet-500/25 dark:via-purple-900/25 dark:to-indigo-900/20",
+      "from-orange-200/70 via-red-50 to-white dark:from-orange-500/20 dark:via-red-900/15 dark:to-transparent",
   };
 
   const blob: Record<ShowcaseTint, string> = {
-    indigo: "bg-indigo-400/35",
-    sky: "bg-sky-400/35",
-    amber: "bg-amber-400/40",
-    rose: "bg-rose-400/35",
-    emerald: "bg-emerald-400/35",
-    violet: "bg-violet-400/35",
+    indigo: "bg-emerald-400/30",
+    sky: "bg-teal-400/30",
+    amber: "bg-amber-400/35",
+    rose: "bg-red-400/25",
+    emerald: "bg-green-400/30",
+    violet: "bg-orange-400/30",
   };
 
   return (

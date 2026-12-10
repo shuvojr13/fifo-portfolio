@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { FluentIcon, IconShowcase } from "@/components/fluent-icon";
 import {
@@ -9,6 +8,13 @@ import {
   MotionSection,
   MotionStagger,
 } from "@/components/motion";
+import { SectionHeading } from "@/components/section-shell";
+import {
+  ButtonLink,
+  CtaBanner,
+  PageHero,
+  cardClass,
+} from "@/components/ui-kit";
 import { useMessages } from "@/content/i18n";
 import {
   craftIcons,
@@ -91,34 +97,32 @@ export default function ServicePage() {
 
   return (
     <div className="flex w-full flex-col">
-      <MotionSection className="relative mx-auto w-full max-w-7xl px-margin-desktop pt-12 pb-20 md:py-28">
-        <MotionDiv className="flex max-w-3xl flex-col">
-          <div className="mb-6 inline-flex items-center gap-space-xs">
-            <span className="bg-primary-container h-1.5 w-1.5 rounded-full" />
-            <span className="text-label-sm text-secondary font-medium tracking-widest uppercase">
-              {s.eyebrow}
-            </span>
-          </div>
-          <h1 className="text-display-lg text-on-surface mb-6 tracking-tight">
-            {s.title}
-          </h1>
-          <p className="text-body-lg text-on-surface-variant leading-relaxed font-light">
-            {t.company.description} {s.body}
-          </p>
-        </MotionDiv>
+      <PageHero
+        eyebrow={s.eyebrow}
+        title={s.title}
+        body={`${t.company.description} ${s.body}`}
+        actions={
+          <>
+            <ButtonLink href="/contact" arrow>
+              {s.ctaPrimary}
+            </ButtonLink>
+            <ButtonLink href="/work" variant="secondary">
+              {s.ctaSecondary}
+            </ButtonLink>
+          </>
+        }
+      />
 
-        <MotionStagger
-          delay={0.1}
-          className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2"
-        >
+      <MotionSection className="mx-auto w-full max-w-7xl px-margin-desktop py-20 md:py-24">
+        <MotionStagger className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {t.serviceOfferings.map((service, i) => {
             const icon = serviceIcons[i] ?? "fluent-color:apps-48";
             return (
               <MotionItem
                 key={service.id}
-                className="bg-surface-container-lowest group flex flex-col rounded-2xl border border-outline-variant/15 p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                className={`group flex flex-col p-7 ${cardClass}`}
               >
-                <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary-container/80 to-surface-container-low ring-1 ring-outline-variant/20">
+                <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary-container/10">
                   <FluentIcon name={icon} size={36} />
                 </div>
                 <h2 className="text-headline-md text-on-surface">{service.title}</h2>
@@ -147,22 +151,16 @@ export default function ServicePage() {
 
       <MotionSection className="bg-surface-container-low w-full py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-margin-desktop">
-          <MotionDiv className="mb-12 max-w-2xl">
-            <span className="text-label-sm text-secondary mb-3 block font-medium tracking-widest uppercase">
-              {s.engagementEyebrow}
-            </span>
-            <h2 className="text-headline-lg text-on-surface tracking-tight">
-              {s.engagementTitle}
-            </h2>
-            <p className="text-body-lg text-on-surface-variant mt-4 leading-relaxed">
-              {s.engagementBody}
-            </p>
-          </MotionDiv>
+          <SectionHeading
+            eyebrow={s.engagementEyebrow}
+            title={s.engagementTitle}
+            body={s.engagementBody}
+          />
           <MotionStagger className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {t.engagementModels.map((model, i) => (
               <MotionItem
                 key={model.title}
-                className="bg-surface-container-lowest flex h-full flex-col rounded-2xl border border-outline-variant/15 p-7 shadow-sm transition-shadow hover:shadow-md"
+                className={`flex h-full flex-col p-7 ${cardClass}`}
               >
                 <FluentIcon
                   name={engagementIcons[i] ?? "fluent-color:calendar-16"}
@@ -171,7 +169,7 @@ export default function ServicePage() {
                 />
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-headline-md text-on-surface">{model.title}</h3>
-                  <span className="text-caption text-primary-container shrink-0 font-semibold">
+                  <span className="text-caption text-primary-container dark:text-primary shrink-0 rounded-full bg-primary-container/10 px-2.5 py-1 font-semibold">
                     {model.duration}
                   </span>
                 </div>
@@ -185,14 +183,11 @@ export default function ServicePage() {
       </MotionSection>
 
       <section className="mx-auto w-full max-w-7xl space-y-28 px-margin-desktop py-24 md:py-28">
-        <MotionDiv className="max-w-2xl">
-          <span className="text-label-sm text-secondary mb-3 block font-medium tracking-widest uppercase">
-            {s.disciplinesEyebrow}
-          </span>
-          <h2 className="text-headline-lg text-on-surface tracking-tight">
-            {s.disciplinesTitle}
-          </h2>
-        </MotionDiv>
+        <SectionHeading
+          eyebrow={s.disciplinesEyebrow}
+          title={s.disciplinesTitle}
+          className="mb-0 md:mb-0"
+        />
         {practices.map((practice) => (
           <MotionDiv
             key={practice.badge}
@@ -206,11 +201,11 @@ export default function ServicePage() {
               }
             >
               <div className="mb-4 flex items-center gap-space-sm">
-                <span className="text-label-sm text-primary-container bg-secondary-container/50 rounded-full px-3 py-1">
+                <span className="text-label-sm text-primary-container dark:text-primary rounded-full bg-primary-container/10 px-3 py-1 font-semibold">
                   {practice.badge}
                 </span>
               </div>
-              <h2 className="text-headline-lg text-on-surface mb-4 tracking-tight">
+              <h2 className="text-on-surface mb-4 text-2xl font-bold tracking-tight md:text-3xl">
                 {practice.title}
               </h2>
               <p className="text-body-lg text-on-surface-variant mb-6 leading-relaxed">
@@ -306,24 +301,15 @@ export default function ServicePage() {
 
       <MotionSection className="bg-surface-container-low w-full py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-margin-desktop">
-          <MotionDiv className="mb-12 max-w-2xl">
-            <span className="text-label-sm text-secondary mb-3 block font-medium tracking-widest uppercase">
-              {s.stackEyebrow}
-            </span>
-            <h2 className="text-headline-lg text-on-surface tracking-tight">
-              {s.stackTitle}
-            </h2>
-            <p className="text-body-lg text-on-surface-variant mt-4 leading-relaxed">
-              {s.stackBody}
-            </p>
-          </MotionDiv>
+          <SectionHeading
+            eyebrow={s.stackEyebrow}
+            title={s.stackTitle}
+            body={s.stackBody}
+          />
           <MotionStagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {t.techStack.map((group) => (
-              <MotionItem
-                key={group.group}
-                className="bg-surface-container-lowest rounded-2xl border border-outline-variant/15 p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <p className="text-caption text-primary-container font-semibold tracking-wider uppercase">
+              <MotionItem key={group.group} className={`p-6 ${cardClass}`}>
+                <p className="text-caption text-primary-container dark:text-primary font-semibold tracking-wider uppercase">
                   {group.group}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -344,31 +330,28 @@ export default function ServicePage() {
 
       <MotionSection className="w-full py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-margin-desktop">
-          <MotionDiv className="mb-14 max-w-2xl">
-            <span className="text-label-sm text-secondary mb-3 block font-medium tracking-widest uppercase">
-              {s.processEyebrow}
-            </span>
-            <h2 className="text-headline-lg text-on-surface mb-4 tracking-tight">
-              {s.processTitle}
-            </h2>
-            <p className="text-body-lg text-on-surface-variant">{s.processBody}</p>
-          </MotionDiv>
+          <SectionHeading
+            eyebrow={s.processEyebrow}
+            title={s.processTitle}
+            body={s.processBody}
+          />
 
           <MotionStagger className="grid grid-cols-1 gap-gutter-desktop md:grid-cols-2 lg:grid-cols-4">
             {t.processSteps.map((step, i) => (
               <MotionItem
                 key={step.step}
-                className="bg-surface-container-lowest flex h-full flex-col justify-between rounded-2xl border border-outline-variant/15 p-8 shadow-sm transition-shadow hover:shadow-md"
+                className={`flex h-full flex-col justify-between p-7 ${cardClass}`}
               >
                 <div>
-                  <FluentIcon
-                    name={processIcons[i] ?? "fluent-color:apps-48"}
-                    size={40}
-                    className="mb-4"
-                  />
-                  <span className="text-caption text-primary-container font-semibold tracking-wider">
-                    {step.step}
-                  </span>
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="bg-primary-container flex size-10 items-center justify-center rounded-full text-sm font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <FluentIcon
+                      name={processIcons[i] ?? "fluent-color:apps-48"}
+                      size={32}
+                    />
+                  </div>
                   <h3 className="text-headline-md text-on-surface mb-2 mt-1">
                     {step.title}
                   </h3>
@@ -376,7 +359,7 @@ export default function ServicePage() {
                     {step.body}
                   </p>
                 </div>
-                <div className="text-secondary mt-8 flex items-center gap-2 pt-4">
+                <div className="text-on-surface-variant mt-6 flex items-center gap-2 border-t border-outline-variant/30 pt-4">
                   <span className="text-caption">{s.journeyNotes[i]}</span>
                 </div>
               </MotionItem>
@@ -387,51 +370,25 @@ export default function ServicePage() {
 
       <MotionSection className="bg-surface-container-low mx-auto w-full py-20">
         <div className="mx-auto max-w-4xl px-margin-desktop">
-          <MotionDiv className="mb-12 text-center">
-            <FluentIcon
-              name="fluent-color:question-circle-48"
-              size={48}
-              className="mx-auto mb-4"
-            />
-            <span className="text-label-sm text-secondary mb-2 block font-medium tracking-widest uppercase">
-              {s.faqEyebrow}
-            </span>
-            <h2 className="text-headline-lg text-on-surface">{s.faqTitle}</h2>
-          </MotionDiv>
-          <MotionDiv delay={0.1}>
-            <FaqAccordion />
-          </MotionDiv>
+          <SectionHeading
+            eyebrow={s.faqEyebrow}
+            title={s.faqTitle}
+            align="center"
+          />
+          <FaqAccordion />
         </div>
       </MotionSection>
 
-      <MotionSection className="mx-auto w-full max-w-7xl px-margin-desktop py-20 pb-24">
-        <MotionDiv className="bg-primary-container text-on-primary relative flex flex-col items-start justify-between gap-8 overflow-hidden rounded-2xl p-10 md:flex-row md:items-center md:p-14">
-          <div className="pointer-events-none absolute -right-6 -top-6 opacity-30">
-            <FluentIcon name="fluent-color:send-48" size={120} />
-          </div>
-          <div className="relative z-10 max-w-xl">
-            <span className="text-label-sm mb-2 block font-semibold tracking-widest uppercase opacity-80">
-              {t.company.availability}
-            </span>
-            <h2 className="text-headline-lg mb-3 tracking-tight">{s.ctaTitle}</h2>
-            <p className="text-base leading-relaxed opacity-90">{s.ctaBody}</p>
-          </div>
-          <div className="relative z-10 flex shrink-0 flex-col gap-3 sm:flex-row">
-            <Link
-              href="/contact"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-white px-8 text-sm font-medium text-[#1e3a8a] transition-opacity hover:opacity-95"
-            >
-              {s.ctaPrimary}
-            </Link>
-            <Link
-              href="/work"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/30 px-8 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              {s.ctaSecondary}
-            </Link>
-          </div>
-        </MotionDiv>
-      </MotionSection>
+      <section className="w-full py-20 md:py-24">
+        <CtaBanner
+          eyebrow={t.company.availability}
+          title={s.ctaTitle}
+          body={s.ctaBody}
+          primary={{ href: "/contact", label: s.ctaPrimary }}
+          secondary={{ href: "/work", label: s.ctaSecondary }}
+          responseTime={t.company.responseTime}
+        />
+      </section>
     </div>
   );
 }

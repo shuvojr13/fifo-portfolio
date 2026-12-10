@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { GLSLHills } from "@/components/ui/glsl-hills";
 import { MotionDiv } from "@/components/motion";
+import { ButtonLink, Eyebrow } from "@/components/ui-kit";
 import { useMessages } from "@/content/i18n";
 
 /** Rising bubble field — soft orbs floating up through the hero */
@@ -30,21 +30,19 @@ export function HomeHero() {
   const t = useMessages();
 
   return (
-    <section className="relative -mt-20 flex h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-black">
-      <GLSLHills
-        width="100%"
-        height="100%"
-        className="absolute inset-0 z-[1] h-full w-full"
-      />
+    <section className="relative -mt-20 flex h-[100svh] min-h-[620px] w-full flex-col items-center justify-center overflow-hidden bg-[var(--brand-ink)] pt-20 pb-16">
+      <div className="absolute inset-0 z-[1]">
+        <GLSLHills width="100%" height="100%" className="h-full w-full" />
+      </div>
 
-      <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#1e3a8a]/35 via-transparent to-black/50" />
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-emerald-900/40 via-transparent to-black/60" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 z-[2] h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-3xl" />
 
-      {/* Floating bubbles */}
       <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
         {bubbles.map((bubble, i) => (
           <motion.span
             key={i}
-            className="absolute bottom-[-10%] rounded-full border border-white/25 bg-gradient-to-br from-white/35 via-sky-200/20 to-violet-300/15 shadow-[inset_0_0_12px_rgba(255,255,255,0.35)] backdrop-blur-[1px]"
+            className="absolute bottom-[-10%] rounded-full border border-white/25 bg-gradient-to-br from-white/35 via-emerald-200/20 to-red-200/10 shadow-[inset_0_0_12px_rgba(255,255,255,0.35)] backdrop-blur-[1px]"
             style={{
               left: bubble.left,
               width: bubble.size,
@@ -69,54 +67,52 @@ export function HomeHero() {
         ))}
       </div>
 
-      <div className="pointer-events-none absolute z-10 mx-auto flex max-w-5xl flex-col items-center px-margin-desktop text-center">
-        <MotionDiv
-          delay={0.05}
-          variant="scaleIn"
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 shadow-lg backdrop-blur-md"
-        >
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" />
-          <span className="text-label-sm font-medium tracking-widest text-white/80 uppercase">
+      <div className="pointer-events-none relative z-10 mx-auto flex max-w-5xl flex-col items-center px-margin-desktop text-center">
+        <MotionDiv delay={0.05} variant="scaleIn">
+          <Eyebrow tone="inverse" className="backdrop-blur-md">
             {t.home.heroEyebrow}
-          </span>
+          </Eyebrow>
         </MotionDiv>
 
-        <MotionDiv delay={0.12} variant="blurIn" className="space-y-4">
+        <MotionDiv delay={0.12} variant="blurIn" className="mt-8">
           <h1 className="text-balance text-white">
-            <span className="block bg-gradient-to-r from-white via-sky-100 to-violet-200 bg-clip-text text-4xl font-thin tracking-tight text-transparent italic sm:text-5xl md:text-6xl">
+            <span className="block text-4xl font-light tracking-tight text-white/85 sm:text-5xl md:text-6xl">
               {t.home.heroTitleLine1}
             </span>
-            <span className="mt-2 block text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl">
+            <span className="mt-2 block bg-gradient-to-r from-emerald-300 via-emerald-100 to-red-200 bg-clip-text pb-2 text-5xl font-bold tracking-tight text-transparent sm:text-6xl md:text-7xl">
               {t.home.heroTitleLine2}
             </span>
           </h1>
         </MotionDiv>
 
         <MotionDiv delay={0.2}>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
             {t.company.description}
           </p>
         </MotionDiv>
 
         <MotionDiv
           delay={0.3}
-          className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-4"
+          className="pointer-events-auto mt-10 flex flex-wrap items-center justify-center gap-3"
         >
-          <Link
-            href="/contact"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 px-7 text-sm font-medium text-white shadow-lg shadow-indigo-500/30 transition-transform hover:scale-[1.03]"
-          >
+          <ButtonLink href="/contact" arrow>
             {t.home.heroCtaPrimary}
-            <ArrowRight className="size-4" strokeWidth={1.75} />
-          </Link>
-          <Link
-            href="/work"
-            className="inline-flex h-12 items-center rounded-full border border-white/20 bg-white/10 px-7 text-sm font-medium text-white/95 backdrop-blur-md transition-colors hover:bg-white/15"
-          >
+          </ButtonLink>
+          <ButtonLink href="/work" variant="ghostInverse">
             {t.home.heroCtaSecondary}
-          </Link>
+          </ButtonLink>
         </MotionDiv>
       </div>
+
+      <motion.a
+        href="#trust"
+        aria-label={t.home.trustStatsTitle}
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/20 bg-white/5 p-2 text-white/70 backdrop-blur-sm transition-colors hover:text-white"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <ChevronDown className="size-5" strokeWidth={1.75} />
+      </motion.a>
     </section>
   );
 }

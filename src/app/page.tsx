@@ -1,17 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Clock,
-  Mail,
-  MapPin,
-  Quote,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 import { HomeHero } from "@/components/home-hero";
 import { FluentIcon, IconShowcase } from "@/components/fluent-icon";
 import { ConnoisseurStackInteractor } from "@/components/ui/connoisseur-stack-interactor";
+import { LogoMarquee } from "@/components/ui/logo-marquee";
 import { FaqAccordion } from "@/components/faq-accordion";
 import {
   MotionDiv,
@@ -20,6 +14,7 @@ import {
 } from "@/components/motion";
 import { SectionHeading, SectionShell } from "@/components/section-shell";
 import { TrustSpinRing } from "@/components/trust-spin-ring";
+import { ButtonLink, CtaBanner, cardClass } from "@/components/ui-kit";
 import { useMessages } from "@/content/i18n";
 import {
   engagementIcons,
@@ -39,38 +34,10 @@ const featuredIds = [
 ] as const;
 
 const serviceAccents = [
-  {
-    tint: "from-indigo-400/25 via-sky-200/40 to-white dark:via-indigo-900/30",
-    ring: "ring-indigo-300/40",
-  },
-  {
-    tint: "from-sky-400/25 via-cyan-200/40 to-white dark:via-sky-900/30",
-    ring: "ring-sky-300/40",
-  },
-  {
-    tint: "from-amber-400/30 via-orange-200/40 to-white dark:via-amber-900/25",
-    ring: "ring-amber-300/40",
-  },
-  {
-    tint: "from-rose-400/25 via-pink-200/40 to-white dark:via-rose-900/25",
-    ring: "ring-rose-300/40",
-  },
-] as const;
-
-const processAccents = [
-  "bg-sky-100/80 dark:bg-sky-900/30",
-  "bg-violet-100/80 dark:bg-violet-900/30",
-  "bg-amber-100/80 dark:bg-amber-900/30",
-  "bg-emerald-100/80 dark:bg-emerald-900/30",
-] as const;
-
-const stackAccents = [
-  "bg-sky-50 text-sky-800 ring-sky-200 dark:bg-sky-950/40 dark:text-sky-200 dark:ring-sky-800",
-  "bg-violet-50 text-violet-800 ring-violet-200 dark:bg-violet-950/40 dark:text-violet-200 dark:ring-violet-800",
-  "bg-amber-50 text-amber-900 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-800",
-  "bg-emerald-50 text-emerald-900 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-100 dark:ring-emerald-800",
-  "bg-rose-50 text-rose-900 ring-rose-200 dark:bg-rose-950/40 dark:text-rose-100 dark:ring-rose-800",
-  "bg-indigo-50 text-indigo-900 ring-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-100 dark:ring-indigo-800",
+  "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300",
+  "bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300",
+  "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300",
+  "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300",
 ] as const;
 
 export default function Home() {
@@ -97,42 +64,33 @@ export default function Home() {
     <div className="flex w-full flex-col">
       <HomeHero />
 
-      {/* Trust — spin ring stats */}
-      <SectionShell band="plain" className="border-b border-outline-variant/20">
+      {/* 1. Proof in numbers */}
+      <SectionShell id="trust" band="plain">
         <TrustSpinRing />
       </SectionShell>
 
-      {/* Clients + industries */}
-      <SectionShell band="soft" className="py-16 md:py-20">
+      {/* 2. Who trusts us */}
+      <SectionShell band="soft" className="border-y border-outline-variant/30 py-14 md:py-16">
         <div className="mx-auto max-w-6xl px-margin-desktop">
-          <SectionHeading
-            eyebrow={t.home.trustClientsEyebrow}
-            title={t.home.trustClientsTitle}
-          />
-          <MotionStagger className="flex flex-wrap items-center gap-3 md:gap-4">
-            {t.clientLogos.map((name, i) => (
-              <MotionItem
-                key={name}
-                className={`text-label-md rounded-full px-4 py-2 font-medium ring-1 ${stackAccents[i % stackAccents.length]}`}
-              >
-                {name}
-              </MotionItem>
-            ))}
-          </MotionStagger>
-          <MotionDiv className="mt-8 flex flex-wrap gap-2">
-            {t.industries.map((industry, i) => (
-              <span
-                key={industry}
-                className={`text-caption rounded-full px-3 py-1.5 font-medium ring-1 ${stackAccents[(i + 2) % stackAccents.length]}`}
-              >
-                {industry}
-              </span>
-            ))}
-          </MotionDiv>
+          <p className="text-caption text-on-surface-variant mb-6 text-center font-semibold tracking-widest uppercase">
+            {t.home.trustClientsEyebrow} · {t.home.trustClientsTitle}
+          </p>
         </div>
+        <LogoMarquee items={t.clientLogos} />
+        <LogoMarquee
+          items={t.industries}
+          reverse
+          duration={40}
+          className="mt-4"
+          renderItem={(item) => (
+            <span className="text-on-surface-variant inline-flex h-10 items-center rounded-full bg-primary-container/5 px-4 text-sm whitespace-nowrap ring-1 ring-primary-container/15">
+              {item}
+            </span>
+          )}
+        />
       </SectionShell>
 
-      {/* Services — content-first colorful cards */}
+      {/* 3. What we do */}
       <SectionShell id="services" band="plain" className="py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-margin-desktop">
           <SectionHeading
@@ -142,43 +100,111 @@ export default function Home() {
           />
 
           <MotionStagger className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {t.serviceOfferings.map((service, i) => {
-              const icon = serviceIcons[i] ?? "fluent-color:apps-48";
-              const accent = serviceAccents[i] ?? serviceAccents[0]!;
+            {t.serviceOfferings.map((service, i) => (
+              <MotionItem
+                key={service.id}
+                className={`group relative flex flex-col p-7 md:p-8 ${cardClass}`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div
+                    className={`flex size-14 items-center justify-center rounded-2xl ${serviceAccents[i % serviceAccents.length]}`}
+                  >
+                    <FluentIcon
+                      name={serviceIcons[i] ?? "fluent-color:apps-48"}
+                      size={34}
+                    />
+                  </div>
+                  <span className="text-caption text-on-surface-variant font-semibold tabular-nums">
+                    0{i + 1}
+                  </span>
+                </div>
+                <h3 className="text-headline-md text-on-surface mt-5 transition-colors group-hover:text-primary-container dark:group-hover:text-primary">
+                  {service.title}
+                </h3>
+                <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
+                  {service.summary}
+                </p>
+                <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {service.outcomes.map((item) => (
+                    <li
+                      key={item}
+                      className="text-caption text-on-surface-variant flex items-center gap-2"
+                    >
+                      <FluentIcon name="fluent-color:checkmark-circle-16" size={16} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={service.href}
+                  className="text-label-md text-primary-container dark:text-primary mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold transition-all group-hover:gap-2.5"
+                >
+                  {t.home.exploreService}
+                  <ArrowRight className="size-3.5" strokeWidth={1.75} />
+                </Link>
+              </MotionItem>
+            ))}
+          </MotionStagger>
+        </div>
+      </SectionShell>
+
+      {/* 4. Proof in work */}
+      <SectionShell id="work" band="soft" className="py-24 md:py-28">
+        <div className="mx-auto max-w-6xl px-margin-desktop">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow={t.home.workEyebrow}
+              title={t.home.workTitle}
+              className="mb-0 md:mb-0"
+            />
+            <ButtonLink href="/work" variant="secondary" arrow className="shrink-0">
+              {t.home.workArchive}
+            </ButtonLink>
+          </div>
+
+          <MotionStagger className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {featuredProjects.map((project) => {
+              const visual = projectIcons[project.id as ProjectId] ?? {
+                icon: "fluent-color:apps-48",
+                tint: "indigo" as const,
+              };
               return (
                 <MotionItem
-                  key={service.id}
-                  className={`group card-glow relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br p-7 ring-1 md:p-8 ${accent.tint} ${accent.ring}`}
+                  key={project.id}
+                  className={`group flex flex-col overflow-hidden ${cardClass}`}
                 >
-                  <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-white/70 shadow-sm ring-1 ring-white/80 backdrop-blur-sm dark:bg-white/10 dark:ring-white/15">
-                    <FluentIcon name={icon} size={40} />
-                  </div>
-                  <h3 className="text-headline-md text-on-surface transition-colors group-hover:text-primary-container">
-                    {service.title}
-                  </h3>
-                  <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
-                    {service.summary}
-                  </p>
-                  <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {service.outcomes.map((item) => (
-                      <li
-                        key={item}
-                        className="text-caption text-on-surface-variant flex items-center gap-2"
-                      >
-                        <FluentIcon
-                          name="fluent-color:checkmark-circle-16"
-                          size={16}
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={service.href}
-                    className="text-label-md text-primary-container mt-6 inline-flex items-center gap-1.5 font-semibold transition-all group-hover:gap-2.5"
-                  >
-                    {t.home.exploreService}
-                    <ArrowRight className="size-3.5" strokeWidth={1.75} />
+                  <Link href="/work" className="flex h-full flex-col">
+                    <div className="relative w-full overflow-hidden">
+                      <IconShowcase
+                        icon={visual.icon}
+                        tint={visual.tint}
+                        size={104}
+                        className="aspect-[16/10] rounded-none"
+                      />
+                      <span className="text-caption text-on-surface absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1 font-medium shadow-sm dark:bg-black/60 dark:text-white">
+                        {project.tag}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-7">
+                      <div className="text-caption text-on-surface-variant mb-2 flex justify-between">
+                        <span>{project.index}</span>
+                        <span>{project.year}</span>
+                      </div>
+                      <h3 className="text-headline-md text-on-surface transition-colors group-hover:text-primary-container dark:group-hover:text-primary">
+                        {project.title}
+                      </h3>
+                      <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
+                        {project.description}
+                      </p>
+                      <div className="mt-auto flex items-center justify-between pt-5">
+                        <span className="text-label-sm text-on-surface-variant">
+                          {project.meta}
+                        </span>
+                        <span className="bg-surface-container text-on-surface-variant flex size-9 items-center justify-center rounded-full transition-all group-hover:bg-primary-container group-hover:text-white">
+                          <ArrowUpRight className="size-4" strokeWidth={1.75} />
+                        </span>
+                      </div>
+                    </div>
                   </Link>
                 </MotionItem>
               );
@@ -187,27 +213,27 @@ export default function Home() {
         </div>
       </SectionShell>
 
-      {/* Crafts */}
-      <SectionShell band="soft" className="py-24 md:py-28">
+      {/* 5. Crafts */}
+      <SectionShell band="plain" className="py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-margin-desktop">
-          <MotionDiv className="mb-12 flex flex-col justify-between gap-4 md:mb-16 md:flex-row md:items-end">
+          <div className="mb-12 flex flex-col justify-between gap-4 md:mb-16 md:flex-row md:items-end">
             <SectionHeading
               eyebrow={t.home.craftsEyebrow}
               title={t.home.craftsTitle}
-              className="mb-0"
+              className="mb-0 md:mb-0"
             />
             <p className="text-body-md text-on-surface-variant max-w-md md:pb-2">
               {t.home.craftsBody}
             </p>
-          </MotionDiv>
+          </div>
           <MotionDiv variant="scaleIn">
             <ConnoisseurStackInteractor items={craftMenuItems} />
           </MotionDiv>
         </div>
       </SectionShell>
 
-      {/* Process timeline */}
-      <SectionShell band="plain" className="py-24 md:py-28">
+      {/* 6. How we work */}
+      <SectionShell band="soft" className="py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-margin-desktop">
           <SectionHeading
             eyebrow={t.home.processEyebrow}
@@ -215,20 +241,20 @@ export default function Home() {
           />
 
           <MotionStagger className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="pointer-events-none absolute top-16 right-8 left-8 hidden h-0.5 bg-gradient-to-r from-sky-300 via-violet-300 to-emerald-300 lg:block" />
+            <div className="pointer-events-none absolute top-[3.25rem] right-10 left-10 hidden h-px bg-gradient-to-r from-transparent via-primary-container/40 to-transparent lg:block" />
             {t.processSteps.map((step, i) => (
               <MotionItem
                 key={step.step}
-                className={`card-glow relative flex h-full flex-col rounded-3xl p-6 ring-1 ring-white/60 dark:ring-white/10 ${processAccents[i]}`}
+                className={`relative flex h-full flex-col p-6 ${cardClass}`}
               >
-                <div className="mb-3 flex items-center justify-between">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="bg-primary-container flex size-10 items-center justify-center rounded-full text-sm font-bold text-white shadow-md shadow-primary-container/25">
+                    {i + 1}
+                  </span>
                   <FluentIcon
                     name={processIcons[i] ?? "fluent-color:apps-48"}
-                    size={40}
+                    size={32}
                   />
-                  <span className="text-caption rounded-full bg-white/70 px-2.5 py-1 font-semibold text-primary-container dark:bg-black/20">
-                    {step.step}
-                  </span>
                 </div>
                 <h3 className="text-headline-md text-on-surface">{step.title}</h3>
                 <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
@@ -238,25 +264,24 @@ export default function Home() {
             ))}
           </MotionStagger>
 
-          <MotionStagger className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <MotionStagger className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
             {t.engagementModels.map((model, i) => (
               <MotionItem
                 key={model.title}
-                className="card-glow rounded-3xl bg-surface-container-lowest/90 px-6 py-6 ring-1 ring-outline-variant/20 backdrop-blur-sm"
+                className="bg-primary-container/5 rounded-3xl p-6 ring-1 ring-primary-container/15"
               >
-                <FluentIcon
-                  name={engagementIcons[i] ?? "fluent-color:calendar-16"}
-                  size={34}
-                  className="mb-3"
-                />
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-label-md text-on-surface font-semibold">
-                    {model.title}
-                  </h3>
-                  <span className="text-caption shrink-0 rounded-full bg-primary-container/10 px-2.5 py-1 text-primary-container">
+                <div className="flex items-center justify-between gap-3">
+                  <FluentIcon
+                    name={engagementIcons[i] ?? "fluent-color:calendar-16"}
+                    size={30}
+                  />
+                  <span className="text-caption text-primary-container dark:text-primary shrink-0 rounded-full bg-primary-container/10 px-2.5 py-1 font-semibold">
                     {model.duration}
                   </span>
                 </div>
+                <h3 className="text-label-md text-on-surface mt-4 font-semibold">
+                  {model.title}
+                </h3>
                 <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
                   {model.body}
                 </p>
@@ -266,57 +291,15 @@ export default function Home() {
         </div>
       </SectionShell>
 
-      {/* Stack */}
-      <SectionShell band="soft" className="py-24 md:py-28">
-        <div className="mx-auto max-w-6xl px-margin-desktop">
-          <SectionHeading
-            eyebrow={t.home.stackEyebrow}
-            title={t.home.stackTitle}
-            body={t.home.stackBody}
-          />
-          <MotionStagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.techStack.map((group, i) => (
-              <MotionItem
-                key={group.group}
-                className={`card-glow rounded-3xl p-6 ring-1 ${stackAccents[i % stackAccents.length]}`}
-              >
-                <p className="text-caption font-semibold tracking-wider uppercase opacity-80">
-                  {group.group}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="text-label-sm rounded-full bg-white/70 px-3 py-1 dark:bg-black/20"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </MotionItem>
-            ))}
-          </MotionStagger>
-        </div>
-      </SectionShell>
-
-      {/* Why us */}
+      {/* 7. Why us */}
       <SectionShell band="plain" className="py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-margin-desktop">
-          <SectionHeading
-            eyebrow={t.home.whyEyebrow}
-            title={t.home.whyTitle}
-          />
+          <SectionHeading eyebrow={t.home.whyEyebrow} title={t.home.whyTitle} />
           <MotionStagger className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {t.whyUs.map((item, i) => (
-              <MotionItem
-                key={item.title}
-                className="card-glow flex gap-5 rounded-3xl bg-surface-container-lowest/90 p-7 ring-1 ring-rose-200/50 backdrop-blur-sm dark:ring-rose-900/40"
-              >
-                <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-200/80 via-violet-100 to-sky-100 shadow-sm dark:from-rose-900/40 dark:via-violet-900/30 dark:to-sky-900/30">
-                  <FluentIcon
-                    name={whyUsIcons[i] ?? "fluent-color:star-48"}
-                    size={36}
-                  />
+              <MotionItem key={item.title} className={`flex gap-5 p-7 ${cardClass}`}>
+                <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary-container/10">
+                  <FluentIcon name={whyUsIcons[i] ?? "fluent-color:star-48"} size={32} />
                 </div>
                 <div>
                   <h3 className="text-headline-md text-on-surface">{item.title}</h3>
@@ -330,108 +313,62 @@ export default function Home() {
         </div>
       </SectionShell>
 
-      {/* Work */}
-      <SectionShell id="work" band="soft" className="py-24 md:py-28">
+      {/* 8. Stack */}
+      <SectionShell band="soft" className="py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-margin-desktop">
-          <MotionDiv className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow={t.home.workEyebrow}
-              title={t.home.workTitle}
-              className="mb-0"
-            />
-            <Link
-              href="/work"
-              className="text-label-md group inline-flex items-center gap-2 rounded-full bg-primary-container px-5 py-2.5 font-medium text-white shadow-md shadow-primary-container/25 transition-transform hover:scale-[1.03]"
-            >
-              {t.home.workArchive}
-              <ArrowRight
-                className="size-4 transition-transform group-hover:translate-x-1"
-                strokeWidth={1.75}
-              />
-            </Link>
-          </MotionDiv>
-
-          <MotionStagger className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {featuredProjects.map((project) => {
-              const visual = projectIcons[project.id as ProjectId] ?? {
-                icon: "fluent-color:apps-48",
-                tint: "indigo" as const,
-              };
-              return (
-                <MotionItem
-                  key={project.id}
-                  className="group card-glow flex flex-col overflow-hidden rounded-3xl bg-surface-container-lowest ring-1 ring-outline-variant/15"
-                >
-                  <div className="relative w-full overflow-hidden">
-                    <IconShowcase
-                      icon={visual.icon}
-                      tint={visual.tint}
-                      size={108}
-                      className="aspect-[16/10] rounded-none"
-                    />
-                    <div className="absolute top-4 left-4">
-                      <span className="text-caption rounded-full bg-white/95 px-3 py-1 text-on-surface shadow-sm backdrop-blur-md ring-1 ring-white/60 dark:bg-black/50 dark:text-white">
-                        {project.tag}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-7">
-                    <div>
-                      <div className="text-caption text-on-surface-variant mb-2 flex justify-between">
-                        <span>{project.index}</span>
-                        <span>{project.year}</span>
-                      </div>
-                      <h3 className="text-headline-md text-on-surface transition-colors group-hover:text-primary-container">
-                        {project.title}
-                      </h3>
-                      <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">
-                        {project.description}
-                      </p>
-                    </div>
-                    <div className="mt-5 flex items-center justify-between">
-                      <span className="text-label-sm text-on-surface-variant">
-                        {project.meta}
-                      </span>
-                      <ArrowUpRight
-                        className="text-on-surface-variant size-5 transition-all group-hover:translate-x-0.5 group-hover:text-primary-container"
-                        strokeWidth={1.75}
-                      />
-                    </div>
-                  </div>
-                </MotionItem>
-              );
-            })}
+          <SectionHeading
+            eyebrow={t.home.stackEyebrow}
+            title={t.home.stackTitle}
+            body={t.home.stackBody}
+          />
+          <MotionStagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {t.techStack.map((group) => (
+              <MotionItem key={group.group} className={`p-6 ${cardClass}`}>
+                <p className="text-caption text-primary-container dark:text-primary font-semibold tracking-wider uppercase">
+                  {group.group}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="text-label-sm text-on-surface bg-surface-container-low rounded-full px-3 py-1 ring-1 ring-outline-variant/30"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </MotionItem>
+            ))}
           </MotionStagger>
         </div>
       </SectionShell>
 
-      {/* Testimonial */}
+      {/* 9. Testimonial */}
       <SectionShell band="plain" className="py-24 md:py-28">
-        <MotionDiv
-          variant="blurIn"
-          className="card-glow mx-auto max-w-3xl rounded-3xl bg-surface-container-lowest/85 px-margin-desktop py-14 text-center ring-1 ring-violet-200/50 backdrop-blur-sm dark:ring-violet-900/40"
-        >
-          <FluentIcon
-            name="fluent-color:person-feedback-48"
-            size={48}
-            className="mx-auto mb-6"
-          />
-          <Quote className="mx-auto mb-4 size-8 text-violet-400/50" strokeWidth={1.25} />
-          <blockquote className="text-headline-lg text-on-surface leading-relaxed tracking-tight">
-            “{t.portfolio.testimonial.quote}”
-          </blockquote>
-          <div className="mt-8">
-            <p className="text-label-md text-on-surface font-semibold">
-              {t.portfolio.testimonial.name}
-            </p>
-            <p className="text-caption text-on-surface-variant mt-1">
-              {t.portfolio.testimonial.role}
-            </p>
-          </div>
-        </MotionDiv>
+        <div className="mx-auto max-w-4xl px-margin-desktop">
+          <MotionDiv
+            variant="blurIn"
+            className={`relative overflow-hidden px-8 py-14 text-center md:px-14 ${cardClass}`}
+          >
+            <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-80 -translate-x-1/2 rounded-full bg-primary-container/10 blur-3xl" />
+            <Quote className="text-primary-container/40 mx-auto mb-6 size-10" strokeWidth={1.25} />
+            <blockquote className="text-on-surface text-xl leading-relaxed font-medium tracking-tight text-balance md:text-2xl">
+              “{t.portfolio.testimonial.quote}”
+            </blockquote>
+            <div className="mt-8 flex flex-col items-center">
+              <div className="mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-[var(--brand-green)] to-[var(--brand-red)]" />
+              <p className="text-label-md text-on-surface font-semibold">
+                {t.portfolio.testimonial.name}
+              </p>
+              <p className="text-caption text-on-surface-variant mt-1">
+                {t.portfolio.testimonial.role}
+              </p>
+            </div>
+          </MotionDiv>
+        </div>
       </SectionShell>
 
-      {/* FAQ */}
+      {/* 10. FAQ */}
       <SectionShell band="soft" className="py-24 md:py-28">
         <div className="mx-auto max-w-3xl px-margin-desktop">
           <SectionHeading
@@ -439,58 +376,21 @@ export default function Home() {
             title={t.home.faqTitle}
             align="center"
           />
-          <MotionDiv variant="slideLeft">
-            <FaqAccordion />
-          </MotionDiv>
+          <FaqAccordion />
         </div>
       </SectionShell>
 
-      {/* CTA */}
-      <SectionShell id="contact" band="plain" className="py-24 md:pb-28">
-        <div className="mx-auto max-w-5xl px-margin-desktop">
-          <MotionDiv
-            variant="scaleIn"
-            className="relative flex flex-col items-start justify-between gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-sky-500 via-indigo-600 to-violet-600 p-10 text-white shadow-xl shadow-indigo-500/30 md:flex-row md:items-center md:p-14"
-          >
-            <div className="pointer-events-none absolute -right-8 -top-8 opacity-40">
-              <FluentIcon name="fluent-color:send-48" size={140} />
-            </div>
-            <div className="relative z-10 max-w-xl">
-              <p className="text-caption mb-3 font-semibold tracking-widest uppercase opacity-85">
-                {t.company.availability}
-              </p>
-              <h2 className="text-headline-lg tracking-tight">{t.home.ctaTitle}</h2>
-              <p className="mt-3 text-base leading-relaxed opacity-90">
-                {t.home.ctaBody}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-5 text-sm opacity-90">
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="size-4" strokeWidth={1.75} />
-                  {t.company.responseTime}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-4" strokeWidth={1.75} />
-                  {t.company.locations.join(" & ")} · {t.home.remoteFirst}
-                </span>
-              </div>
-            </div>
-            <div className="relative z-10 flex w-full shrink-0 flex-col gap-3 sm:flex-row md:w-auto md:flex-col">
-              <Link
-                href="/contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-8 text-sm font-medium text-indigo-700 shadow-lg transition-transform hover:scale-[1.03]"
-              >
-                {t.home.ctaPrimary}
-                <Mail className="size-4" strokeWidth={1.75} />
-              </Link>
-              <Link
-                href="/service"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 bg-white/10 px-8 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-              >
-                {t.home.ctaSecondary}
-              </Link>
-            </div>
-          </MotionDiv>
-        </div>
+      {/* 11. Convert */}
+      <SectionShell id="contact" band="plain" className="py-24 md:py-28">
+        <CtaBanner
+          eyebrow={t.company.availability}
+          title={t.home.ctaTitle}
+          body={t.home.ctaBody}
+          primary={{ href: "/contact", label: t.home.ctaPrimary }}
+          secondary={{ href: "/service", label: t.home.ctaSecondary }}
+          responseTime={t.company.responseTime}
+          location={`${t.company.locations.join(" & ")} · ${t.home.remoteFirst}`}
+        />
       </SectionShell>
     </div>
   );

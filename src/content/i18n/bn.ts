@@ -14,6 +14,10 @@ export const bn: Messages = {
     about: "আমাদের সম্পর্কে",
     contact: "যোগাযোগ",
     cta: "কল বুক করুন",
+    menu: "মেনু খুলুন",
+    close: "মেনু বন্ধ করুন",
+    backToTop: "উপরে যান",
+    skipToContent: "মূল কনটেন্টে যান",
   },
   theme: {
     toLight: "লাইট মোডে যান",

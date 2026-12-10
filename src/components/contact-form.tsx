@@ -6,9 +6,17 @@ import { cn } from "cn";
 import { useMessages } from "@/content/i18n";
 
 const fieldClass =
-  "bg-surface-container-low text-on-surface text-body-md placeholder:text-on-surface-variant/60 focus:ring-primary-container/30 focus:border-primary-container w-full rounded-lg border border-transparent px-4 py-3 outline-none transition focus:ring-2";
+  "bg-surface-container-low text-on-surface text-body-md placeholder:text-on-surface-variant/60 hover:border-outline-variant focus:bg-surface-container-lowest focus:ring-primary-container/20 focus:border-primary-container w-full rounded-xl border border-outline-variant/50 px-4 py-3 outline-none transition focus:ring-4 data-[touched=true]:invalid:border-[var(--brand-red)]";
 
 const labelClass = "text-label-md text-on-surface mb-1.5 block font-medium";
+
+function RequiredMark() {
+  return (
+    <span aria-hidden className="ml-0.5 text-[var(--brand-red)]">
+      *
+    </span>
+  );
+}
 
 export function ContactForm() {
   const t = useMessages();
@@ -18,6 +26,14 @@ export function ContactForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
+    form
+      .querySelectorAll<HTMLElement>("input, select, textarea")
+      .forEach((el) => el.setAttribute("data-touched", "true"));
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     setSending(true);
     window.setTimeout(() => {
       setSending(false);
@@ -27,8 +43,8 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="bg-surface-container-lowest flex flex-col items-start rounded-2xl border border-outline-variant/15 p-8 shadow-sm md:p-10">
-        <div className="bg-secondary-container text-primary-container mb-5 flex h-12 w-12 items-center justify-center rounded-full">
+      <div className="card-glow bg-surface-container-lowest flex flex-col items-start rounded-3xl p-8 ring-1 ring-outline-variant/40 md:p-10 dark:ring-white/10">
+        <div className="bg-primary-container mb-5 flex h-12 w-12 items-center justify-center rounded-full text-white">
           <CheckCircle2 className="size-6" strokeWidth={1.5} />
         </div>
         <h3 className="text-headline-md text-on-surface">{f.successTitle}</h3>
@@ -38,7 +54,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="text-label-md text-primary-container hover:text-primary mt-6 transition-colors"
+          className="text-label-md text-primary-container dark:text-primary mt-6 font-semibold underline-offset-4 transition-colors hover:underline"
         >
           {f.sendAnother}
         </button>
@@ -49,7 +65,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-surface-container-lowest rounded-2xl border border-outline-variant/15 p-8 shadow-sm md:p-10"
+      className="card-glow bg-surface-container-lowest rounded-3xl p-7 ring-1 ring-outline-variant/40 md:p-10 dark:ring-white/10"
       noValidate
     >
       <div className="mb-8">
@@ -63,6 +79,7 @@ export function ContactForm() {
         <div>
           <label htmlFor="name" className={labelClass}>
             {f.name}
+            <RequiredMark />
           </label>
           <input
             id="name"
@@ -76,6 +93,7 @@ export function ContactForm() {
         <div>
           <label htmlFor="email" className={labelClass}>
             {f.email}
+            <RequiredMark />
           </label>
           <input
             id="email"
@@ -113,6 +131,7 @@ export function ContactForm() {
         <div>
           <label htmlFor="projectType" className={labelClass}>
             {f.projectType}
+            <RequiredMark />
           </label>
           <select
             id="projectType"
@@ -174,6 +193,7 @@ export function ContactForm() {
         <div className="sm:col-span-2">
           <label htmlFor="message" className={labelClass}>
             {f.message}
+            <RequiredMark />
           </label>
           <textarea
             id="message"
@@ -194,7 +214,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={sending}
-          className="bg-primary-container text-on-primary text-label-md hover:bg-primary inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-8 shadow-sm transition-colors disabled:opacity-60"
+          className="bg-primary-container text-label-md hover:bg-primary inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-8 text-white shadow-md shadow-primary-container/20 transition-all active:scale-[0.98] disabled:opacity-60"
         >
           {sending ? f.sending : f.submit}
           {!sending && <Send className="size-4" strokeWidth={1.75} />}

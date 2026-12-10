@@ -10,6 +10,10 @@ export type Messages = {
     about: string;
     contact: string;
     cta: string;
+    menu: string;
+    close: string;
+    backToTop: string;
+    skipToContent: string;
   };
   theme: {
     toLight: string;

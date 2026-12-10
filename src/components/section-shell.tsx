@@ -3,20 +3,11 @@
 import { cn } from "cn";
 import type { ReactNode } from "react";
 import { MotionSection } from "@/components/motion";
+import { Eyebrow } from "@/components/ui-kit";
 
 const bands = {
   plain: "bg-surface",
   soft: "bg-surface-container-low",
-  indigo:
-    "bg-[linear-gradient(180deg,#eef2ff_0%,#f7f9fb_48%,#f7f9fb_100%)] dark:bg-[linear-gradient(180deg,#1a1f3a_0%,#191c1e_55%,#191c1e_100%)]",
-  sky: "bg-[linear-gradient(180deg,#e0f2fe_0%,#f7f9fb_50%,#f7f9fb_100%)] dark:bg-[linear-gradient(180deg,#0c2438_0%,#191c1e_55%,#191c1e_100%)]",
-  amber:
-    "bg-[linear-gradient(180deg,#fff7ed_0%,#f7f9fb_50%,#f7f9fb_100%)] dark:bg-[linear-gradient(180deg,#3a2714_0%,#191c1e_55%,#191c1e_100%)]",
-  rose: "bg-[linear-gradient(180deg,#fff1f2_0%,#f7f9fb_50%,#f7f9fb_100%)] dark:bg-[linear-gradient(180deg,#3a1520_0%,#191c1e_55%,#191c1e_100%)]",
-  emerald:
-    "bg-[linear-gradient(180deg,#ecfdf5_0%,#f7f9fb_50%,#f7f9fb_100%)] dark:bg-[linear-gradient(180deg,#0f2a22_0%,#191c1e_55%,#191c1e_100%)]",
-  violet:
-    "bg-[linear-gradient(180deg,#f5f3ff_0%,#f7f9fb_50%,#f7f9fb_100%)] dark:bg-[linear-gradient(180deg,#2a1a3d_0%,#191c1e_55%,#191c1e_100%)]",
   mesh: "bg-mesh-aurora",
 } as const;
 
@@ -42,9 +33,8 @@ export function SectionShell({
     >
       {blobs && (
         <>
-          <div className="pointer-events-none absolute -top-24 left-[-10%] size-72 animate-blob rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-500/10" />
-          <div className="pointer-events-none absolute top-1/3 right-[-8%] size-80 animate-blob-delayed rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/10" />
-          <div className="pointer-events-none absolute bottom-0 left-1/3 size-64 animate-blob-slow rounded-full bg-amber-300/20 blur-3xl dark:bg-amber-500/10" />
+          <div className="pointer-events-none absolute -top-24 left-[-10%] size-72 animate-blob rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-500/10" />
+          <div className="pointer-events-none absolute top-1/3 right-[-8%] size-80 animate-blob-delayed rounded-full bg-red-400/10 blur-3xl dark:bg-red-500/10" />
         </>
       )}
       <div className="relative z-10">{children}</div>
@@ -73,11 +63,8 @@ export function SectionHeading({
         className,
       )}
     >
-      <span className="text-caption inline-flex items-center gap-2 rounded-full bg-primary-container/10 px-3 py-1 font-semibold tracking-widest text-primary-container uppercase ring-1 ring-primary-container/15">
-        <span className="size-1.5 animate-pulse rounded-full bg-primary-container" />
-        {eyebrow}
-      </span>
-      <h2 className="text-headline-lg text-on-surface mt-4 tracking-tight text-balance">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="text-on-surface mt-4 text-3xl font-bold tracking-tight text-balance md:text-4xl">
         {title}
       </h2>
       {body ? (

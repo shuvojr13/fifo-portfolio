@@ -14,6 +14,10 @@ export const en: Messages = {
     about: "About",
     contact: "Contact",
     cta: "Book a call",
+    menu: "Open menu",
+    close: "Close menu",
+    backToTop: "Back to top",
+    skipToContent: "Skip to content",
   },
   theme: {
     toLight: "Switch to light mode",

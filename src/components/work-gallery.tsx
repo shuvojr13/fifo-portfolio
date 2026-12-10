@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { SlidersHorizontal } from "lucide-react";
 import { cn } from "cn";
 import { MotionDiv, MotionItem, MotionStagger } from "@/components/motion";
@@ -45,23 +46,50 @@ export function WorkGallery() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-margin-desktop pb-28">
-      <MotionDiv className="-mt-4 mb-16 flex items-center justify-between overflow-x-auto border-b border-surface-container-high pb-4 md:-mt-8">
-        <div className="flex items-center gap-space-sm sm:gap-space-md">
-          {filters.map((filter) => (
-            <button
-              key={filter.id}
-              type="button"
-              onClick={() => setActive(filter.id)}
-              className={cn(
-                "text-label-md rounded-full px-4 py-2 transition-all duration-200",
-                active === filter.id
-                  ? "bg-primary-container text-on-primary shadow-sm"
-                  : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container",
-              )}
-            >
-              {filter.label}
-            </button>
-          ))}
+      <MotionDiv className="mb-12 flex items-center justify-between gap-4 overflow-x-auto pb-1">
+        <div
+          role="tablist"
+          className="bg-surface-container-low inline-flex items-center gap-1 rounded-full p-1 ring-1 ring-outline-variant/40"
+        >
+          {filters.map((filter) => {
+            const selected = active === filter.id;
+            const count =
+              filter.id === "all"
+                ? t.portfolio.projects.length
+                : t.portfolio.projects.filter((p) => p.category === filter.id).length;
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActive(filter.id)}
+                className={cn(
+                  "text-label-md relative inline-flex items-center gap-2 rounded-full px-4 py-2 whitespace-nowrap transition-colors duration-200",
+                  selected
+                    ? "text-white"
+                    : "text-on-surface-variant hover:text-on-surface",
+                )}
+              >
+                {selected ? (
+                  <motion.span
+                    layoutId="work-filter"
+                    className="bg-primary-container absolute inset-0 -z-0 rounded-full shadow-sm"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                ) : null}
+                <span className="relative">{filter.label}</span>
+                <span
+                  className={cn(
+                    "relative rounded-full px-1.5 text-[11px] tabular-nums",
+                    selected ? "bg-white/20" : "bg-surface-container",
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
         <div className="text-on-surface-variant text-caption hidden items-center gap-space-xs sm:flex">
           <SlidersHorizontal className="size-4" strokeWidth={1.75} />
@@ -83,7 +111,7 @@ export function WorkGallery() {
             <MotionItem
               key={project.id}
               className={cn(
-                "group card-glow flex flex-col overflow-hidden rounded-3xl bg-surface-container-lowest/90 ring-1 ring-outline-variant/15 transition-all duration-500 ease-out",
+                "group card-glow flex flex-col overflow-hidden rounded-3xl bg-surface-container-lowest ring-1 ring-outline-variant/40 transition-all duration-500 ease-out dark:ring-white/10",
                 project.offset && "md:translate-y-10",
               )}
             >
@@ -105,7 +133,7 @@ export function WorkGallery() {
                   <span>{project.index}</span>
                   <span>{project.year}</span>
                 </div>
-                <h3 className="text-headline-md text-on-surface transition-colors group-hover:text-primary-container">
+                <h3 className="text-headline-md text-on-surface transition-colors group-hover:text-primary-container dark:group-hover:text-primary">
                   {project.title}
                 </h3>
                 <p className="text-body-md text-on-surface-variant leading-relaxed">
@@ -115,13 +143,13 @@ export function WorkGallery() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-caption rounded-full bg-gradient-to-r from-sky-50 to-violet-50 px-2.5 py-1 text-on-surface-variant ring-1 ring-sky-100 dark:from-sky-950/40 dark:to-violet-950/40 dark:ring-white/10"
+                      className="text-caption text-on-surface-variant rounded-full bg-primary-container/5 px-2.5 py-1 ring-1 ring-primary-container/15"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <p className="text-label-sm text-primary-container mt-1 font-medium">
+                <p className="text-label-sm text-primary-container dark:text-primary mt-1 font-medium">
                   {project.meta}
                 </p>
               </div>

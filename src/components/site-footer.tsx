@@ -31,12 +31,12 @@ export function SiteFooter() {
       wordmark="DESH BANGLA SOLUTIONS"
       company={t.company.name}
       year={2026}
-      accent="#4059aa"
-      wordTop="#1e3a8a"
-      wordFoot="#050816"
-      background="#02040b"
-      ink="#eef1f8"
-      muted="#8a91a6"
+      accent="#1fa463"
+      wordTop="#0f6b47"
+      wordFoot="#06140e"
+      background="#06140e"
+      ink="#eef5f1"
+      muted="#8fa39a"
       cut={0.12}
       socials={[
         { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
