@@ -27,9 +27,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FIFO SOLUTIONS — সফটওয়্যার ও ডিজাইন স্টুডিও",
+  title: "DESH BANGLA SOLUTIONS — সফটওয়্যার ও ডিজাইন স্টুডিও",
   description:
-    "প্রোডাক্ট ইঞ্জিনিয়ারিং, UX/UI, ব্র্যান্ড সিস্টেম ও ইলাস্ট্রেশন। FIFO SOLUTIONS এমন সফটওয়্যার ও ডিজাইন তৈরি করে যা বিশ্বাস অর্জন করে।",
+    "প্রোডাক্ট ইঞ্জিনিয়ারিং, UX/UI, ব্র্যান্ড সিস্টেম ও ইলাস্ট্রেশন। DESH BANGLA SOLUTIONS এমন সফটওয়্যার ও ডিজাইন তৈরি করে যা বিশ্বাস অর্জন করে।",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

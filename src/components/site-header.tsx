@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
@@ -29,21 +30,19 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-margin-desktop">
-        <Link href="/" className="group flex shrink-0 items-center gap-space-sm">
-          <span
-            className={cn(
-              "h-2.5 w-2.5 rounded-full transition-transform duration-300 group-hover:scale-125",
-              isHome ? "bg-[#90a8ff]" : "bg-primary-container",
-            )}
+        <Link
+          href="/"
+          aria-label={t.company.name}
+          className="group flex shrink-0 items-center bg-transparent transition-transform duration-300 hover:scale-[1.02]"
+        >
+          <Image
+            src="/logo_deshbangla.png"
+            alt={t.company.name}
+            width={656}
+            height={134}
+            priority
+            className="h-10 w-auto sm:h-12"
           />
-          <span
-            className={cn(
-              "text-headline-md tracking-tight font-semibold",
-              isHome ? "text-white" : "text-on-surface",
-            )}
-          >
-            {t.company.name}
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-space-lg lg:flex">

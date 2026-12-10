@@ -1,4 +1,4 @@
-/** Shared FIFO SOLUTIONS portfolio — used across home, work, service & crafts */
+/** Shared DESH BANGLA SOLUTIONS portfolio — used across home, work, service & crafts */
 
 export type CraftCategory = "web" | "graphic" | "illustration";
 
@@ -194,7 +194,7 @@ export const craftMenuItems = craftDisciplines.map(
 
 export const testimonial = {
   quote:
-    "Collaborating with FIFO SOLUTIONS felt like stepping into an unhurried sanctuary. They translated our quiet philosophy into a visual language of profound poise and precision.",
+    "Collaborating with DESH BANGLA SOLUTIONS felt like stepping into an unhurried sanctuary. They translated our quiet philosophy into a visual language of profound poise and precision.",
   name: "Elena Lindqvist",
   role: "Founder & Creative Director, Kinfolk Roast Co. • Kyoto & Stockholm",
 } as const;

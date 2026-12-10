@@ -12,8 +12,8 @@ import {
 export type Locale = "bn" | "en";
 export type Theme = "light" | "dark";
 
-const LOCALE_KEY = "fifo-locale";
-const THEME_KEY = "fifo-theme";
+const LOCALE_KEY = "deshbangla-locale";
+const THEME_KEY = "deshbangla-theme";
 
 type PreferencesContextValue = {
   locale: Locale;

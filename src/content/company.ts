@@ -1,11 +1,11 @@
-/** FIFO SOLUTIONS — company facts for a software + design services studio */
+/** DESH BANGLA SOLUTIONS — company facts for a software + design services studio */
 
 export const company = {
-  name: "FIFO SOLUTIONS",
+  name: "DESH BANGLA SOLUTIONS",
   tagline: "Software products & brand systems that earn trust",
   description:
     "We design and build digital products, brand identities, and visual systems for founders, product teams, and institutions who care about clarity, accessibility, and longevity.",
-  email: "hello@fifosolutions.com",
+  email: "hello@deshbanglasolutions.com",
   phone: "+41 44 000 00 00",
   locations: ["Zurich", "Kyoto"],
   responseTime: "Within 48 hours",
@@ -186,7 +186,7 @@ export const faqs = [
   {
     question: "Do you only design, or also develop?",
     answer:
-      "Both. FIFO SOLUTIONS is a dual practice: UX/UI and brand design paired with fullstack product engineering. You can engage us for design-only, build-only, or end-to-end delivery.",
+      "Both. DESH BANGLA SOLUTIONS is a dual practice: UX/UI and brand design paired with fullstack product engineering. You can engage us for design-only, build-only, or end-to-end delivery.",
   },
   {
     question: "How do pricing and timelines usually work?",

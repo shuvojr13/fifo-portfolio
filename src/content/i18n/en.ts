@@ -3,9 +3,9 @@ import { craftImages, projectImages } from "./shared-media";
 
 export const en: Messages = {
   meta: {
-    siteTitle: "FIFO SOLUTIONS — Software & Design Studio",
+    siteTitle: "DESH BANGLA SOLUTIONS — Software & Design Studio",
     siteDescription:
-      "Product engineering, UX/UI, brand systems, and illustration. FIFO SOLUTIONS builds software and design that earns trust.",
+      "Product engineering, UX/UI, brand systems, and illustration. DESH BANGLA SOLUTIONS builds software and design that earns trust.",
   },
   nav: {
     home: "Home",
@@ -25,11 +25,11 @@ export const en: Messages = {
     label: "Language",
   },
   company: {
-    name: "FIFO SOLUTIONS",
+    name: "DESH BANGLA SOLUTIONS",
     tagline: "Software products & brand systems that earn trust",
     description:
       "We design and build digital products, brand identities, and visual systems for founders, product teams, and institutions who care about clarity, accessibility, and longevity.",
-    email: "hello@fifosolutions.com",
+    email: "hello@deshbanglasolutions.com",
     phone: "+41 44 000 00 00",
     locations: ["Zurich", "Kyoto"],
     responseTime: "Within 48 hours",
@@ -202,7 +202,7 @@ export const en: Messages = {
     {
       question: "Do you only design, or also develop?",
       answer:
-        "Both. FIFO SOLUTIONS is a dual practice: UX/UI and brand design paired with fullstack product engineering. You can engage us for design-only, build-only, or end-to-end delivery.",
+        "Both. DESH BANGLA SOLUTIONS is a dual practice: UX/UI and brand design paired with fullstack product engineering. You can engage us for design-only, build-only, or end-to-end delivery.",
     },
     {
       question: "How do pricing and timelines usually work?",
@@ -239,7 +239,7 @@ export const en: Messages = {
     heroTitleLine2: "that earns trust",
     heroCtaPrimary: "Book a discovery call",
     heroCtaSecondary: "View case studies",
-    trustStatsEyebrow: "FIFO SOLUTIONS, in figures",
+    trustStatsEyebrow: "DESH BANGLA SOLUTIONS, in figures",
     trustStatsTitle: "Four numbers we build around.",
     trustStatsBody:
       "Each one is a promise we keep with clients—time in market, breadth of craft, and how quickly we show up.",
@@ -260,7 +260,7 @@ export const en: Messages = {
     stackTitle: "Modern stack. Proven practices.",
     stackBody:
       "We ship with tools your team can maintain—TypeScript-first frontends, solid backends, and design systems that scale.",
-    whyEyebrow: "Why FIFO SOLUTIONS",
+    whyEyebrow: "Why DESH BANGLA SOLUTIONS",
     whyTitle: "Built for teams who want clarity, not chaos",
     workEyebrow: "Selected work",
     workTitle: "Products and brands we've shaped",
@@ -320,7 +320,7 @@ export const en: Messages = {
     storyEyebrow: "Our story",
     storyTitle: "Built for depth, not volume.",
     storyP1:
-      "We founded FIFO SOLUTIONS because too much digital work optimizes for speed and spectacle, then becomes hard to maintain, hard to use, and hard to trust. We wanted the opposite: calm process, durable craft, and outcomes people can live with for years.",
+      "We founded DESH BANGLA SOLUTIONS because too much digital work optimizes for speed and spectacle, then becomes hard to maintain, hard to use, and hard to trust. We wanted the opposite: calm process, durable craft, and outcomes people can live with for years.",
     storyP2:
       "Today we work across product engineering, UX/UI, brand identity, and custom illustration—keeping a small roster so every project gets senior attention from brief to handoff.",
     storyP3:
@@ -351,7 +351,7 @@ export const en: Messages = {
       },
       {
         year: "2026",
-        title: "FIFO SOLUTIONS today",
+        title: "DESH BANGLA SOLUTIONS today",
         body: "Still selective. Still hands-on. Shipping software products, identities, and visual systems that endure.",
       },
     ],
@@ -462,7 +462,7 @@ export const en: Messages = {
     sending: "Sending…",
     successTitle: "Message received",
     successBody:
-      "Thank you for reaching out. A principal from FIFO SOLUTIONS will reply within two business days with next steps or clarifying questions.",
+      "Thank you for reaching out. A principal from DESH BANGLA SOLUTIONS will reply within two business days with next steps or clarifying questions.",
     sendAnother: "Send another message",
     projectTypes: [
       "Product engineering (web / app)",
@@ -671,7 +671,7 @@ export const en: Messages = {
     ],
     testimonial: {
       quote:
-        "Collaborating with FIFO SOLUTIONS felt like stepping into an unhurried sanctuary. They translated our quiet philosophy into a visual language of profound poise and precision.",
+        "Collaborating with DESH BANGLA SOLUTIONS felt like stepping into an unhurried sanctuary. They translated our quiet philosophy into a visual language of profound poise and precision.",
       name: "Elena Lindqvist",
       role: "Founder & Creative Director, Kinfolk Roast Co. • Kyoto & Stockholm",
     },

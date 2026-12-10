@@ -28,7 +28,7 @@ export function SiteFooter() {
   return (
     <BeamWordmarkFooter
       brand={t.company.name}
-      wordmark="FIFO"
+      wordmark="DESH BANGLA SOLUTIONS"
       company={t.company.name}
       year={2026}
       accent="#4059aa"
