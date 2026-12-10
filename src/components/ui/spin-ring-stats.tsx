@@ -578,7 +578,11 @@ function DetailMark({ kind, play }: { kind: Detail; play: boolean }) {
     return (
       <svg {...common}>
         {Array.from({ length: 32 }, (_, i) => {
-          const h = 6 + 16 * Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.17));
+          // Rounded so server and browser trig results serialize identically.
+          const h =
+            Math.round(
+              (6 + 16 * Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.17))) * 100,
+            ) / 100;
           return (
             <motion.rect
               key={i}
